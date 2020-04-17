@@ -1,4 +1,3 @@
-
 a faire par un non admin
 
 Jeu de test 
@@ -145,6 +144,8 @@ Click fusée dans vue item avec liste de fichiers
 		=> modal fermée, bonne url, pas de retour arriére possible 
 - Back
 	=> ???	
+- réouverture, back, forward
+	=> modal fermée, bonne url, pas de retour arriére possible 
 - réouverture, saisi url home girder et back
 	=> ???
 - réouverture, saisi url google et back
@@ -178,6 +179,8 @@ Click fusée dans liste d'item, vue collection>folder (les 2 dans l'url)
 		=> modal fermée, bonne url, pas de retour arriére possible 
 - Back
 	=> ???	
+- réouverture, back, forward
+	=> modal fermée, bonne url, pas de retour arriére possible 
 - réouverture, saisi url home girder et back
 	=> ???
 - réouverture, saisi url google et back
@@ -199,6 +202,8 @@ Click fusée dans liste d'item, vue juste folder (pas de collection dans l'url)
 		=> modal fermée, bonne url, pas de retour arriére possible 
 - Back
 	=> ???	
+- réouverture, back, forward
+	=> modal fermée, bonne url, pas de retour arriére possible 
 - réouverture, saisi url home girder et back
 	=> ???
 - réouverture, saisi url google et back
@@ -209,6 +214,8 @@ Saisie url 'item/:id/file/:id'?dialog=vip-pipelines
 ############
 - sans parametre dialog ou avec autre chose que "vip-pipelines"
 	=> erreur, verif url
+- si external storage mal configuré
+	=> affichage erreur
 - en tant que non connecté
 	=> erreur, verif url
 - avec une clé non configurée
@@ -229,10 +236,12 @@ Saisie url 'item/:id/file/:id'?dialog=vip-pipelines
 - naviguer dans un autre item, ouvrir la modal sur un autre fichier 
 
 
-Saisie url 'collection/:id/folder/:id/item/:id/file/:id'
+Saisie url 'collection/:id/folder/:id/item/:id/file/:id'?dialog=vip-pipelines
 ############
 - sans parametre dialog ou avec autre chose que "vip-pipelines"
 	=> erreur, verif url
+- si external storage mal configuré
+	=> affichage erreur
 - en tant que non connecté
 	=> erreur, verif url
 - avec une clé non configurée
@@ -260,10 +269,12 @@ Saisie url 'collection/:id/folder/:id/item/:id/file/:id'
 - naviguer dans un autre item, ouvrir la modal sur un autre fichier 
 
 
-Saisie url 'folder/:id/item/:id/file/:id'
+Saisie url 'folder/:id/item/:id/file/:id'?dialog=vip-pipelines
 ############
 - sans parametre dialog ou avec autre chose que "vip-pipelines"
 	=> erreur, verif url
+- si external storage mal configuré
+	=> affichage erreur
 - en tant que non connecté
 	=> erreur, verif url
 - avec une clé non configurée
@@ -287,12 +298,145 @@ Saisie url 'folder/:id/item/:id/file/:id'
 - naviguer dans un autre item, ouvrir la modal sur un autre fichier 
 
 
+Selection d'un pipeline
+##############
+- avec config des clés ok, et pipeline avec un seul fichier d'entrée
+	=> affichage modal de lancement
+	=> dossiers utilisateurs ok
+	=> onglets paramètre ok
+- avec config des clés ok, et pipeline avec plusieurs fichiers d'entrée
+	=> affichage modal de lancement avec erreur
 
 
+Selection d'un pipeline dans vue item avec liste de fichiers
+##############
+- config ok
+- fermeture modal
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- réouverture et clic à coté de la modale
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- F5
+	=> affichage modal, url ok
+	- fermeture modal
+		=> modal fermée, bonne url, pas de retour arriére possible 
+- Back
+	=> ???	
+- réouverture, back, forward
+	=> ???
+- réouverture, saisi url home girder et back
+	=> ???
+- réouverture, saisi url google et back
+	=> ???
+- si external storage mal configuré
+	=> affichage erreur
+- si exteral storage OK mais pas de clé configuré sur vip
+- si clé vip ok mais pas de clé dans girder
+- si clé vip ok et clé sur girder avec le bon nom mauvaise valeur
+- si clé vip ok et clé sur girder mais avec le mauvais nom
+- si clé vip ok et clé girder bon nom et bonne valeur et pas active
 
+Selection d'un pipeline dans liste d'item, vue collection>folder (les 2 dans l'url)
+##############
+- config ok
+- fermeture modal
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- réouverture et clic à coté de la modale
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- F5
+	=> affichage modal, url ok
+	- fermeture modal
+		=> modal fermée, bonne url, pas de retour arriére possible 
+- Back
+	=> ???	
+- réouverture, back, forward
+	=> ???
+- réouverture, saisi url home girder et back
+	=> ???
+- réouverture, saisi url google et back
+	=> ???
+
+
+Selection d'un pipeline dans liste d'item, vue juste folder (pas de collection dans l'url)
+##############
+- config ok
+- fermeture modal
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- réouverture et clic à coté de la modale
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- F5
+	=> affichage modal, url ok
+	- fermeture modal
+		=> modal fermée, bonne url, pas de retour arriére possible 
+- Back
+	=> ???	
+- réouverture, back, forward
+	=> ???
+- réouverture, saisi url home girder et back
+	=> ???
+- réouverture, saisi url google et back
+	=> ???
+
+
+Saisie url 'item/:id/file/:id'?dialog=vip-launch&dialogid=pipelineid
 ############
-back sur confirm dialog
+- sans parametre dialog ou avec autre chose que "vip-pipelines"
+	=> erreur, verif url
+- si external storage mal configuré
+	=> affichage erreur
+- sur un item qui n'existe pas
+	=> erreur, verif url
+- sur un fichier que n'existe pas
+	=> erreur, verif url
+- si tout ok
+	=> modal s'affiche, url ok
+- fermeture modal
+	=> modal fermée, bonne url, pas de retour arriére possible 
+	=> les fusées sont bien là
+- naviguer dans un autre item, ouvrir la modal sur un autre fichier 
 
+
+Saisie url 'collection/:id/folder/:id/item/:id/file/:id'?dialog=vip-launch&dialogid=pipelineid
+############
+- sans parametre dialogid 
+	=> erreur, verif url
+- si external storage mal configuré
+	=> affichage erreur
+- sur un item qui n'existe pas
+	=> erreur, verif url
+- sur un fichier que n'existe pas
+	=> erreur, verif url
+- sur un pipeline que n'existe pas
+	=> erreur, verif url
+- si tout ok
+	=> modal s'affiche, url ok
+- fermeture modal
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- naviguer dans un autre item, ouvrir la modal sur un autre fichier 
+
+
+Saisie url 'folder/:id/item/:id/file/:id'?dialog=vip-launch&dialogid=pipelineid
+############
+- sans parametre dialogid 
+	=> erreur, verif url
+- si external storage mal configuré
+	=> affichage erreur
+- sur un item qui n'existe pas
+	=> erreur, verif url
+- sur un fichier que n'existe pas
+	=> erreur, verif url
+- sur un pipeline que n'existe pas
+	=> erreur, verif url
+- si tout ok
+	=> modal s'affiche, url ok
+- fermeture modal
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- naviguer dans un autre item, ouvrir la modal sur un autre fichier 
+
+Lancement pipeline
+##############
+
+My execution
+##############
 
 
 
