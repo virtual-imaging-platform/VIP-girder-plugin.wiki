@@ -1,0 +1,314 @@
+
+a faire par un non admin
+
+Jeu de test 
+2 collections, 1 activée et pas l'autre
+1 item sans fichier
+1 item avec 1 fichier
+1 item avec 2+ fichiers
+
+
+Cahier de test :
+
+Menu execution
+##############
+- cle api configuré 
+	=> menu 'My executions' visible
+- pas de clé api
+	=> menu absent
+- pas d'utilisateur connecté
+	=> menu absent
+
+Dans 'my account'
+##############
+- le bon onglet s'affiche après un F5
+** vérification de la config au moment de l'affichage
+- si external storage mal configuré
+	=> affichage erreur
+- si exteral storage OK mais pas de clé configuré sur vip
+	=> erreur, invitation update
+- si clé vip ok mais pas de clé dans girder
+	=> erreur, invitation update
+- si clé vip ok et clé sur girder avec le bon nom mauvaise valeur
+	=> erreur, invitation update
+- si clé vip ok et clé sur girder mais avec le mauvais nom
+	=> erreur, invitation update
+- si clé vip ok et clé girder bon nom et bonne valeur
+	- si clé pas active
+		=> erreur, invitation update
+	- si clé sans durée
+		=> erreur, invitation update
+	- si clé avec durée > 1 jour
+		=> erreur, invitation update
+	- si clé sans le droit read
+		=> erreur, invitation update
+	- si clé sans le droit write
+		=> erreur, invitation update
+	- si clé avec tous les droits
+		=> OK, rien n'est affiché
+	- si clé juste les droits read et write
+		=> OK, rien n'est affiché
+** effacement de clé
+- champs vide (effacement de clé)
+	=> menu 'my execution' disparait
+	- aprés F5 
+		=> champs toujours vide
+		=> menu 'my execution' toujours absent
+** ajout de clé
+- si external storage mal configuré
+	=> menu 'my execution' toujours absent
+	=> affichage erreur
+	=> clé pas changé après F5 (toujours pas menu 'my execution)
+- si external storage ok mais clé api mauvaise
+	=> menu 'my execution' toujours absent
+	=> affichage erreur
+	=> clé pas changé après F5 (toujours pas menu 'my execution)
+- si external storage ok mais plusieurs clé api girder avec le bon nom
+	=> juste la bonne nouvelle clé l'onglet de base girder (les autres ont été supprimés)
+	=> cette clé est OK (tous les droits, token d'un jour)
+	=> menu 'my execution' visible
+	=> la clé est bien configuré dans VIP
+	- après F5
+		=> changement bien pris en compte (menu 'my execution' visible)
+		=> juste la bonne nouvelle clé l'onglet de base girder
+
+- si external storage ok et aucune clé api girder avec le bon nom
+	=> idem précédent
+
+- si external storage ok une clé api girder avec le bon nom mais pas active
+- si external storage ok une clé api girder avec le bon nom mais sans durée
+- si external storage ok une clé api girder avec le bon nom mais avec durée > 1 jour
+- si external storage ok une clé api girder avec le bon nom mais sans le droit read
+- si external storage ok une clé api girder avec le bon nom mais sans le droit write
+	=> juste la bonne nouvelle clé l'onglet de base girder (la 1ere supprimée)
+	=> cette clé est OK (tous les droits, token d'un jour)
+	=> menu 'my execution' visible
+	=> la clé est bien configuré dans VIP
+	- après F5
+		=> changement bien pris en compte (menu 'my execution' visible)
+		=> juste la bonne nouvelle clé l'onglet de base girder
+- si external storage ok une clé api girder OK (tous les droits, token d'un jour)
+	=> la clé girder est restée la même
+	=> la clé est bien configuré dans VIP
+	=> menu 'my execution' visible
+	- après F5
+		=> changement bien pris en compte (menu 'my execution' visible)
+		=> juste la bonne nouvelle clé l'onglet de base girder
+- si external storage ok une clé api girder OK (juste droits read and write, token d'un jour)
+	=> idem précédent
+
+
+Exploration, liste d'item, vue collection>folder (les 2 dans l'url)
+##############
+- en tant qu'anonyme, pas de fusée sur une collection OK
+- avec un utilisateur non admin avec la clé api
+	- pas de fusée chez un utilisateur dont l'id est configuré dans les collections ok
+	- pas de fusée sur une collection non configurée
+	- fusée ok sur une collection ok, à différents niveaux
+- avec un utilisateur non admin sans clé api clé api
+	- pas de fusée chez un utilisateur dont l'id est configuré dans les collections ok
+	- pas de fusée sur une collection non configurée
+	- pas de fusée sur une collection ok, à différents niveaux
+
+
+Exploration, liste d'item, vue juste folder (pas de collection dans l'url)
+##############
+idem précédent
+
+Exploration d'un item
+##############
+idem précédent
+
+Click fusée dans liste d'item
+##############
+- sur un item sans fichier
+	=> message d'info
+- sur un item avec + d'un fichier
+	=> modal d'info
+	- annuler d'abord puis accepter et vérifier la redirection
+- sur un item avec un fichier (avec config des clés ok)
+	=> affichage modal de liste des pipelines
+
+
+Click fusée dans vue item avec liste de fichiers
+##############
+- avec config des clés ok
+	=> affichage modal de liste des pipelines
+	=> changement url
+- fermeture modal
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- réouverture et clic à coté de la modale
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- F5
+	=> affichage modal, url ok
+	- fermeture modal
+		=> modal fermée, bonne url, pas de retour arriére possible 
+- Back
+	=> ???	
+- réouverture, saisi url home girder et back
+	=> ???
+- réouverture, saisi url google et back
+	=> ???
+- si external storage mal configuré
+	=> affichage erreur
+- si exteral storage OK mais pas de clé configuré sur vip
+- si clé vip ok mais pas de clé dans girder
+- si clé vip ok et clé sur girder avec le bon nom mauvaise valeur
+- si clé vip ok et clé sur girder mais avec le mauvais nom
+- si clé vip ok et clé girder bon nom et bonne valeur
+	- si clé pas active
+	- si clé sans durée
+	- si clé avec durée > 1 jour
+	- si clé sans le droit read
+	- si clé sans le droit write
+		=> warning, modal fermée, bonne url, pas de retour arriére possible 
+
+Click fusée dans liste d'item, vue collection>folder (les 2 dans l'url)
+##############
+- avec config des clés ok
+	=> affichage modal de liste des pipelines
+	=> changement url
+- fermeture modal
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- réouverture et clic à coté de la modale
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- F5
+	=> affichage modal, url ok
+	- fermeture modal
+		=> modal fermée, bonne url, pas de retour arriére possible 
+- Back
+	=> ???	
+- réouverture, saisi url home girder et back
+	=> ???
+- réouverture, saisi url google et back
+	=> ???
+
+
+Click fusée dans liste d'item, vue juste folder (pas de collection dans l'url)
+##############
+- avec config des clés ok
+	=> affichage modal de liste des pipelines
+	=> changement url
+- fermeture modal
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- réouverture et clic à coté de la modale
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- F5
+	=> affichage modal, url ok
+	- fermeture modal
+		=> modal fermée, bonne url, pas de retour arriére possible 
+- Back
+	=> ???	
+- réouverture, saisi url home girder et back
+	=> ???
+- réouverture, saisi url google et back
+	=> ???
+
+
+Saisie url 'item/:id/file/:id'?dialog=vip-pipelines
+############
+- sans parametre dialog ou avec autre chose que "vip-pipelines"
+	=> erreur, verif url
+- en tant que non connecté
+	=> erreur, verif url
+- avec une clé non configurée
+	=> erreur, verif url
+- sur un item qui n'existe pas
+	=> erreur, verif url
+- sur un item d'une collection non configurée
+	=> erreur, verif url
+- sur un fichier que existe dans un autre item
+	=> erreur, verif url
+- sur un fichier que n'existe pas
+	=> erreur, verif url
+- si tout ok
+	=> modal s'affiche, url ok
+- fermeture modal
+	=> modal fermée, bonne url, pas de retour arriére possible 
+	=> les fusées sont bien là
+- naviguer dans un autre item, ouvrir la modal sur un autre fichier 
+
+
+Saisie url 'collection/:id/folder/:id/item/:id/file/:id'
+############
+- sans parametre dialog ou avec autre chose que "vip-pipelines"
+	=> erreur, verif url
+- en tant que non connecté
+	=> erreur, verif url
+- avec une clé non configurée
+	=> erreur, verif url
+- sur une collection qui n'existe pas
+	=> erreur, verif url
+- sur une collection non configurée
+	=> erreur, verif url
+- sur un folder qui n'existe pas
+	=> erreur, verif url
+- sur un folder d'une autre collection
+	=> erreur, verif url
+- sur un item qui n'existe pas
+	=> erreur, verif url
+- sur un item d'un autre folder
+	=> erreur, verif url
+- sur un fichier que n'existe pas
+	=> erreur, verif url
+- sur un fichier d'un autre item
+	=> erreur, verif url
+- si tout ok
+	=> modal s'affiche, url ok
+- fermeture modal
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- naviguer dans un autre item, ouvrir la modal sur un autre fichier 
+
+
+Saisie url 'folder/:id/item/:id/file/:id'
+############
+- sans parametre dialog ou avec autre chose que "vip-pipelines"
+	=> erreur, verif url
+- en tant que non connecté
+	=> erreur, verif url
+- avec une clé non configurée
+	=> erreur, verif url
+- sur un folder qui n'existe pas
+	=> erreur, verif url
+- sur un folder d'une collection non configurée
+	=> erreur, verif url
+- sur un item qui n'existe pas
+	=> erreur, verif url
+- sur un item d'un autre folder
+	=> erreur, verif url
+- sur un fichier que n'existe pas
+	=> erreur, verif url
+- sur un fichier d'un autre item
+	=> erreur, verif url
+- si tout ok
+	=> modal s'affiche, url ok
+- fermeture modal
+	=> modal fermée, bonne url, pas de retour arriére possible 
+- naviguer dans un autre item, ouvrir la modal sur un autre fichier 
+
+
+
+
+
+############
+back sur confirm dialog
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
