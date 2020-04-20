@@ -253,13 +253,13 @@ Campagne de test du 20/04/2020
 - saisi url home girder et back
   - affichage modal, url ok :heavy_check_mark:
 - fermeture modal
-  - modal fermée, bonne url, retour arriére ne renvoit pas sur la modale :heavy_check_mark:
+  - modal fermée, bonne url :heavy_check_mark:
 - Forward, Back
   - home girder puis vue dossier, pas de modal, urls ok :heavy_check_mark:
 - saisi url google et back
   - affichage modal, url ok :heavy_check_mark:
 - fermeture modal
-  - modal fermée, bonne url, retour arriére ne renvoit pas sur la modale :heavy_check_mark:
+  - modal fermée, bonne url :heavy_check_mark:
 - Forward, Back
   - google puis vue dossier, pas de modal, urls ok :heavy_check_mark:
 
@@ -267,9 +267,13 @@ Campagne de test du 20/04/2020
 
 ### En tant qu'utilisateur avec config OK
 
-- idem précédent
+- idem précédent :heavy_check_mark:
 
+## Ouverture liste applications -- navigation vue item
 
+### En tant qu'utilisateur avec config OK
+
+- idem précédent (sauf clic focément sur fichier ok) :heavy_check_mark:
 
 
 
