@@ -44,6 +44,8 @@ Campagne de test du 20/04/2020
 
 # Scénario de test
 
+## Configuration de la clé api vip -- base
+
 ### En tant user (pas de clé configuré)
 - page d'accueil
   - pas de menu 'My executions' en haut à droite :heavy_check_mark:
@@ -51,6 +53,113 @@ Campagne de test du 20/04/2020
   - onglet bien visible :heavy_check_mark:
 - Faire F5
   - affichage sur le bon onglet :heavy_check_mark:
+- avec une external storage mauvais dans la page de config du plugin (ce qui est le cas par défaut)
+- saisie de la bonne clé api 
+  - menu 'my execution' toujours absent :heavy_check_mark:
+  - affichage erreur :heavy_check_mark:
+- F5
+  - clé vide :heavy_check_mark:
+  - menu 'my execution' toujours absent :heavy_check_mark:
+- bien configurer l'external storage dans la config du plugin (passer temporairement en admin)
+- saisie d'une mauvaise clé api 
+  - menu 'my execution' toujours absent :heavy_check_mark:
+  - affichage erreur :heavy_check_mark:
+- F5
+  - clé vide :heavy_check_mark:
+  - menu 'my execution' toujours absent :heavy_check_mark:
+- saisie de la bonne clé api 
+  - message succès :heavy_check_mark:
+  - menu 'my execution' visible :heavy_check_mark:
+- F5
+  - la bonne clé toujours présente :heavy_check_mark:
+  - menu 'my execution' toujours visible :heavy_check_mark:
+
+## Configuration de la clé api vip -- gestion des problème
+
+### En tant user, avec une configuration ok (suite tests précédents)
+- mal configurer l'external storage dans la config du plugin (passer temporairement en admin)
+- aller sur l'onglet de config de la clé api
+  - affichage warning :heavy_check_mark:
+- bien configurer l'external storage dans la config du plugin (passer temporairement en admin)
+- supprimer la config de la clé girder sur vip
+- aller sur l'onglet de config de la clé api
+  - affichage warning, invitation à update :heavy_check_mark:
+- cliquer update
+  - succès :heavy_check_mark:
+  - pas de message après F5 :heavy_check_mark:
+- supprimer la clé girder dans l'onglet 'API Keys' (le 3e)
+- F5 et aller sur l'onglet de config de la clé api
+  - affichage warning, invitation à update :heavy_check_mark:
+- cliquer update
+  - succès :heavy_check_mark:
+  - pas de message après F5 :heavy_check_mark:
+- ajouter une 2e clé girder avec le même nom dans l'onglet 'API Keys'
+- F5 et aller sur l'onglet de config de la clé api
+  - pas de message (car la clé configurée sur vip est toujours ok) :heavy_check_mark:
+- effacer la clé (champs vide)
+  - menu 'my execution' disparait :heavy_check_mark:
+  - aprés F5 
+    - champs toujours vide :heavy_check_mark:
+    - menu 'my execution' toujours absent :heavy_check_mark:
+- reconfigurer la bonne clé
+  - juste la bonne nouvelle clé dans l'onglet des clés girder (les autres ont été supprimés) :heavy_check_mark:
+  - menu 'my execution' visible :heavy_check_mark:
+  - toujours ok après F5 :heavy_check_mark:
+- changer le nom de la clé girder dans l'onglet 'API Keys'
+- F5 et aller sur l'onglet de config de la clé api
+  - affichage warning, invitation à update :heavy_check_mark:
+- cliquer update
+  - succès :heavy_check_mark:
+  - pas de message après F5 :heavy_check_mark:
+- supprimer et recréer la clé girder dans l'onglet 'API Keys' (avec token d'un jour)
+- F5 et aller sur l'onglet de config de la clé api
+  - affichage warning, invitation à update :heavy_check_mark:
+- cliquer update
+  - succès :heavy_check_mark:
+  - pas de message après F5 :heavy_check_mark:
+- désactiver la clé girder dans l'onglet 'API Keys'
+- F5 et aller sur l'onglet de config de la clé api
+  - affichage warning, invitation à update :heavy_check_mark:
+- cliquer update
+  - succès :heavy_check_mark:
+  - pas de message après F5 :heavy_check_mark:
+- supprimer la durée de la clé girder dans l'onglet 'API Keys'
+- F5 et aller sur l'onglet de config de la clé api
+  - affichage warning, invitation à update :heavy_check_mark:
+- cliquer update
+  - succès :heavy_check_mark:
+  - pas de message après F5 :heavy_check_mark:
+- mettre une durée de 2 jours pour la clé girder dans l'onglet 'API Keys'
+- F5 et aller sur l'onglet de config de la clé api
+  - affichage warning, invitation à update :heavy_check_mark:
+- cliquer update
+  - succès :heavy_check_mark:
+  - pas de message après F5 :heavy_check_mark:
+- modifier les droits pour la clé girder dans l'onglet 'API Keys' : tout sauf read
+- F5 et aller sur l'onglet de config de la clé api
+  - affichage warning, invitation à update :heavy_check_mark:
+- cliquer update
+  - succès :heavy_check_mark:
+  - pas de message après F5 :heavy_check_mark:
+- modifier les droits pour la clé girder dans l'onglet 'API Keys' : tout sauf write
+- F5 et aller sur l'onglet de config de la clé api
+  - affichage warning, invitation à update :heavy_check_mark:
+- cliquer update
+  - succès :heavy_check_mark:
+  - pas de message après F5 :heavy_check_mark:
+- modifier les droits pour la clé girder dans l'onglet 'API Keys' : juste read and write
+- F5 et aller sur l'onglet de config de la clé api
+  - pas de message après F5 :heavy_check_mark:
+- regénérer une clé api sur vip
+- F5 sur girder et aller sur l'onglet de config de la clé api
+  - affichage warning, invitation à changer la clé :heavy_check_mark:
+- saisir la nouvelle clé cliquer update
+  - succès :heavy_check_mark:
+  - pas de message après F5 :heavy_check_mark:
+  - la clé girder dans l'onglet 'API Keys' est toujours la même, juste les droits read and write :heavy_check_mark:
+
+
+
 
 # Tests à effectuer
 
