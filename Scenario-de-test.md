@@ -1,18 +1,34 @@
-a faire par un non admin
+Campagne de test du 20/04/2020
 
-Jeu de test 
-2 collections, 1 activée et pas l'autre
-1 item sans fichier
-1 item avec 1 fichier
-1 item avec 2+ fichiers
+☐  ☑ 
+:white_check_mark: :white_medium_square: :ballot_box_with_check: :heavy_check_mark: :x: :negative_squared_cross_mark: 
+
+# Préambule
+
+- arrêt de girder et mongo
+- suppression répertoire mongo + assestore girder
+- désinstallation plugin vip
+- installation plugin vip
+  - `pip install git+https://github.com/axlbonnet/VIP-girder-plugin.git@useVipExternalStorage`
+  - `girder build`
+- démarage mongo
+  - `mongod --dbpath ~/data/ &`
+- démarage girder
+  - `nohup girder serve &`
+- création 1er compte admin
+- création 2e compte non admin
+- en tant qu'admin
+  - création de 2 collections, publiques, avec droits transmis aux sous dossiers
 
 
-Cahier de test :
+# Scénario de test
 
-Menu execution
-##############
-- cle api configuré 
-	=> menu 'My executions' visible
+# Tests à effectuer
+
+## Menu execution
+
+- cle api configuré
+  - => menu 'My executions' visible ☐ ☑
 - pas de clé api
 	=> menu absent
 - pas d'utilisateur connecté
