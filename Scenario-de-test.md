@@ -275,13 +275,111 @@ Campagne de test du 20/04/2020
 
 - idem précédent (sauf clic focément sur fichier ok) :heavy_check_mark:
 
+## Ouverture liste applications -- cas d'erreur
+
+### En tant qu'utilisateur avec config OK
+- mal configurer l'exteral storage (en tant qu'admin)
+- clicker sur la fusée sur un item valide
+  - message d'erreur, pas de modal, bonne url :heavy_check_mark:
+- bien configurer l'exteral storage (en tant qu'admin)
+- faire F5 pour recharger la conf
+- supprimer la configuration de la clé girder sur vip
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- faire update dans config de clé vip, puis supprimer la clé girder dans l'onglet des clés girder
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- créer une clé girder ok dans l'onglet des clés girder
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- faire update dans config de clé vip, puis changer le nom de la clé girder dans l'onglet des clés girder
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- faire update dans config de clé vip, puis désactiver la clé girder dans l'onglet des clés girder
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- réactiver puis enlever la durée de la clé girder dans l'onglet des clés girder
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- mettre une durée de 2 jour sur la clé girder dans l'onglet des clés girder
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- mettre une durée de 1 jour sur la clé girder dans l'onglet des clés girder, puis mettre tous les droits sauf read
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- mettre tous les droits sauf write
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- mettre juste les droits read et write
+- clicker sur la fusée sur un item valide
+  - modale s'ouvre bien :heavy_check_mark:
+
+## Ouverture liste applications -- Saisie url -- vue collection>folder
+- url format `collection/:id/folder/:id/item/:id/file/:id'?dialog=vip-pipelines`
+
+### En tant qu'utilisateur avec config OK
+- sans parametre dialog ou avec autre chose que "vip-pipelines"
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- si external storage mal configuré (en tant qu'admin)
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- re bien configurer external storage (en tant qu'admin)
+- en tant que non connecté
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- se reconnecter avec user, supprimer la clé api vip
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- reconfigurer la clé api vip
+- sur une collection qui n'existe pas
+  - erreur girder :heavy_check_mark:
+- sur une collection non configurée
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- sur un folder qui n'existe pas
+  - erreur girder :heavy_check_mark:
+- sur un item qui n'existe pas
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- sur un item d'une collection non configurée
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- sur un fichier que existe dans un autre item
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- sur un fichier que n'existe pas
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- si tout ok
+  - modal s'affiche, url ok :heavy_check_mark:
+- fermeture modal
+  - modal fermée, bonne url, retour arriére ne renvoit pas sur la modale :heavy_check_mark:
+  - les fusées sont bien là :heavy_check_mark:
+- naviguer dans un autre item, ouvrir la modal sur un autre fichier 
+  - pas d'erreur :heavy_check_mark:
 
 
+## Ouverture liste applications -- Saisie url -- vue folder
+- url format `folder/:id/item/:id/file/:id'?dialog=vip-pipelines`
 
-
-
-
-
+### En tant qu'utilisateur avec config OK
+- sans parametre dialog ou avec autre chose que "vip-pipelines"
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- si external storage mal configuré (en tant qu'admin)
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- re bien configurer external storage (en tant qu'admin)
+- en tant que non connecté
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- se reconnecter avec user, supprimer la clé api vip
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- reconfigurer la clé api vip
+- sur un item qui n'existe pas
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- sur un item d'une collection non configurée
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- sur un fichier que existe dans un autre item
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- sur un fichier que n'existe pas
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- si tout ok
+  - modal s'affiche, url ok :heavy_check_mark:
+- fermeture modal
+  - modal fermée, bonne url, retour arriére ne renvoit pas sur la modale :heavy_check_mark:
+  - les fusées sont bien là :heavy_check_mark:
+- naviguer dans un autre item, ouvrir la modal sur un autre fichier 
+  - pas d'erreur :heavy_check_mark:
 
 
 
