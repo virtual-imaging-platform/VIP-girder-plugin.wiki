@@ -408,6 +408,14 @@ Campagne de test du 20/04/2020
 
 
 
+## Sélection pipeline -- vue collection>folder
+
+### En tant qu'utilisateur avec config OK
+- sur un pipeline avec un seul fichier sans valeur par défaut 
+  - modale ok :heavy_check_mark:
+  - dossier utilisateur avec bonne hiérarchie :heavy_check_mark:
+  - onglets paramètres ok :heavy_check_mark:
+
 
 
 
