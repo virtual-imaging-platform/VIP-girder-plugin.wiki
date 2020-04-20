@@ -19,9 +19,38 @@ Campagne de test du 20/04/2020
 - création 2e compte non admin
 - en tant qu'admin
   - création de 2 collections, publiques, avec droits transmis aux sous dossiers
-
+- hiérarchie des collections :
+  - folder-c-root1
+    - folder-c-r1-level1-1
+      - folder-c1-r1-l2-11
+        - item without file
+        - item with 1 file
+        - item with 2 files
+      - folder-c1-r1-l2-12
+        - item
+      - folder-c1-r1-l2-13
+        - item
+      - item
+    - folder-c-r1-level1-2
+      - folder-c1-r1-l2-21
+        - item
+      - folder-c1-r1-l2-22
+        - item
+    - item
+  - folder-c-root2
+    - item
+- en tant qu'user
+  - création d'une hiérarchie de fichier dans ses répertoires personnel `Private` et `Public`
 
 # Scénario de test
+
+### En tant user (pas de clé configuré)
+- page d'accueil
+  - pas de menu 'My executions' en haut à droite :heavy_check_mark:
+- aller dans 'My account>VIP API Key'
+  - onglet bien visible :heavy_check_mark:
+- Faire F5
+  - affichage sur le bon onglet :heavy_check_mark:
 
 # Tests à effectuer
 
