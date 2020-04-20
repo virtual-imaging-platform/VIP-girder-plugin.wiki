@@ -362,12 +362,11 @@ Campagne de test du 20/04/2020
 - re bien configurer external storage (en tant qu'admin)
 - en tant que non connecté
   - erreur, pas de modal, vue ok :heavy_check_mark:
-- se reconnecter avec user, supprimer la clé api vip
+- sur un folder qui n'existe pas
+  - erreur girder :heavy_check_mark:
+- sur un folder d'une collection non configurée
   - erreur, pas de modal, vue ok :heavy_check_mark:
-- reconfigurer la clé api vip
 - sur un item qui n'existe pas
-  - erreur, pas de modal, vue ok :heavy_check_mark:
-- sur un item d'une collection non configurée
   - erreur, pas de modal, vue ok :heavy_check_mark:
 - sur un fichier que existe dans un autre item
   - erreur, pas de modal, vue ok :heavy_check_mark:
@@ -382,6 +381,30 @@ Campagne de test du 20/04/2020
   - pas d'erreur :heavy_check_mark:
 
 
+## Ouverture liste applications -- Saisie url -- vue item
+- url format `item/:id/file/:id'?dialog=vip-pipelines`
+
+### En tant qu'utilisateur avec config OK
+- sans parametre dialog ou avec autre chose que "vip-pipelines"
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- si external storage mal configuré (en tant qu'admin)
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- re bien configurer external storage (en tant qu'admin)
+- en tant que non connecté
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- sur un item qui n'existe pas
+  - erreur girder :heavy_check_mark:
+- sur un fichier que existe dans un autre item
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- sur un fichier que n'existe pas
+  - erreur, pas de modal, vue ok :heavy_check_mark:
+- si tout ok
+  - modal s'affiche, url ok :heavy_check_mark:
+- fermeture modal
+  - modal fermée, bonne url, retour arriére ne renvoit pas sur la modale :heavy_check_mark:
+  - les fusées sont bien là :heavy_check_mark:
+- ouvrir la modal sur un autre fichier 
+  - pas d'erreur :heavy_check_mark:
 
 
 
