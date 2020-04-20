@@ -158,6 +158,138 @@ Campagne de test du 20/04/2020
   - pas de message après F5 :heavy_check_mark:
   - la clé girder dans l'onglet 'API Keys' est toujours la même, juste les droits read and write :heavy_check_mark:
 
+## Navigation / présence des fusées
+
+### En tant qu'admin
+- Configurer la collection n°1 avec son id dans la page de config du plugin
+  - succès :heavy_check_mark:
+  - id toujours présent après F5 :heavy_check_mark:
+- Configurer l'id de l'utilisateur non admin dans la liste des collections dans la page de config du plugin (poun vérifier qu'il n'y a pas d'effet de bord)
+  - succès :heavy_check_mark:
+  - ids toujours présent après F5 :heavy_check_mark:
+
+### En tant qu'anonyme (pas connecté)
+- faire F5 pour recharger la conf
+- Naviguer dans la collection n°1 
+  - pas de fusée dans la vue collection>dossier :heavy_check_mark:
+  - pas de fusée dans la vue dossier :heavy_check_mark:
+  - pas de fusée dans la vue item :heavy_check_mark:
+  - jamais d'erreur :heavy_check_mark:
+- Naviguer dans la collection n°2
+  - pas de fusée dans la vue collection>dossier :heavy_check_mark:
+  - pas de fusée dans la vue dossier :heavy_check_mark:
+  - pas de fusée dans la vue item :heavy_check_mark:
+  - jamais d'erreur :heavy_check_mark:
+
+### En tant qu'user (avec config ok)
+- Naviguer dans la collection n°2 (pas configuré) 
+  - pas de fusée dans la vue collection>dossier :heavy_check_mark:
+  - pas de fusée dans la vue dossier :heavy_check_mark:
+  - pas de fusée dans la vue item :heavy_check_mark:
+  - jamais d'erreur :heavy_check_mark:
+- Naviguer dans la collection n°1 (configuré) 
+  - des fusées dans la vue collection>dossier :heavy_check_mark:
+  - des fusées dans la vue dossier :heavy_check_mark:
+  - des fusées dans la vue item :heavy_check_mark:
+  - pas d'option 'application' en activant des checkboxs :heavy_check_mark:
+  - jamais d'erreur :heavy_check_mark:
+- Naviguer dans ses dossiers utilisateur (configuré mais pas supporté) 
+  - pas de fusée dans la vue collection>dossier :heavy_check_mark:
+  - pas de fusée dans la vue dossier :heavy_check_mark:
+  - pas de fusée dans la vue item :heavy_check_mark:
+  - jamais d'erreur :heavy_check_mark:
+
+### En tant qu'user
+- supprimer la clé api vip dans 'My Account'
+- Naviguer dans la collection n°2 (pas configuré) 
+  - pas de fusée dans la vue collection>dossier :heavy_check_mark:
+  - pas de fusée dans la vue dossier :heavy_check_mark:
+  - pas de fusée dans la vue item :heavy_check_mark:
+  - jamais d'erreur :heavy_check_mark:
+- Naviguer dans la collection n°1 (configuré) 
+  - pas de fusée dans la vue collection>dossier :heavy_check_mark:
+  - pas de fusée dans la vue dossier :heavy_check_mark:
+  - pas de fusée dans la vue item :heavy_check_mark:
+  - jamais d'erreur :heavy_check_mark:
+- Naviguer dans ses dossiers utilisateur (configuré mais pas supporté) 
+  - pas de fusée dans la vue collection>dossier :heavy_check_mark:
+  - pas de fusée dans la vue dossier :heavy_check_mark:
+  - pas de fusée dans la vue item :heavy_check_mark:
+  - jamais d'erreur :heavy_check_mark:
+- faire les même vérification après F5 :heavy_check_mark:
+
+## Ouverture liste applications -- navigation vue collection>folder
+
+### En tant qu'utilisateur avec config OK
+- clicker sur une fusée sur un item sans fichier
+  - affichage warning :heavy_check_mark:
+- clicker sur une fusée sur un item avec plus d'un fichier
+  - affichage d'une modal invitant à aller voir l'item :heavy_check_mark:
+  - clicker cancel
+    - fermeture modal :heavy_check_mark:
+  - ré-ouvrir la modal, accepter
+    - redirection vers l'item :heavy_check_mark:
+- clicker sur une fusée sur un item avec 1 fichier dans une vue collection>folder
+  - ouverture de la modal, avec la liste des pipelines, avec les versions triés :heavy_check_mark:
+  - l'url est changée :heavy_check_mark:
+- fermeture modal
+  - modal fermée, bonne url, retour arriére ne renvoit pas sur la modale :heavy_check_mark:
+- réouverture et clic à coté de la modale
+  - modal fermée, bonne url, retour arriére ne renvoit pas sur la modale :heavy_check_mark:
+- réouverture modale et F5
+  - affichage modal, url ok :heavy_check_mark:
+- fermeture modal
+  - modal fermée, bonne url, retour arriére ne renvoit pas sur la modale :heavy_check_mark:
+- réouverture modale
+  - affichage modal, url ok :heavy_check_mark:
+- Back
+  - modal fermée, bonne url :heavy_check_mark:
+- Forward
+  - affichage modal, url ok :heavy_check_mark:
+- fermeture modal
+  - modal fermée, bonne url, retour arriére ne renvoit pas sur la modale :heavy_check_mark:
+- réouverture
+  - affichage modal, url ok :heavy_check_mark:
+- saisi url home girder et back
+  - affichage modal, url ok :heavy_check_mark:
+- fermeture modal
+  - modal fermée, bonne url, retour arriére ne renvoit pas sur la modale :heavy_check_mark:
+- Forward, Back
+  - home girder puis vue dossier, pas de modal, urls ok :heavy_check_mark:
+- saisi url google et back
+  - affichage modal, url ok :heavy_check_mark:
+- fermeture modal
+  - modal fermée, bonne url, retour arriére ne renvoit pas sur la modale :heavy_check_mark:
+- Forward, Back
+  - google puis vue dossier, pas de modal, urls ok :heavy_check_mark:
+
+## Ouverture liste applications -- navigation vue folder
+
+### En tant qu'utilisateur avec config OK
+
+- idem précédent
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
