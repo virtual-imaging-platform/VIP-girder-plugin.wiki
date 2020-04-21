@@ -408,13 +408,113 @@ Campagne de test du 20/04/2020
 
 
 
-## Sélection pipeline -- vue collection>folder
+## execution pipeline -- vue collection>folder
 
 ### En tant qu'utilisateur avec config OK
-- sur un pipeline avec un seul fichier sans valeur par défaut 
+- sur un pipeline avec un seul fichier sans valeur par défaut (Grep Test)
   - modale ok :heavy_check_mark:
   - dossier utilisateur avec bonne hiérarchie :heavy_check_mark:
   - onglets paramètres ok :heavy_check_mark:
+  - url ok :heavy_check_mark:
+  - bouton 'execute' activé :heavy_check_mark:
+- sur un pipeline sans fichier et avec un espace dans le nom (Coil caracterization)
+  - modale ok :heavy_check_mark:
+  - dossier utilisateur avec bonne hiérarchie :heavy_check_mark:
+  - onglets paramètres ok :heavy_check_mark:
+  - bouton 'execute' activé :heavy_check_mark:
+  - url ok :heavy_check_mark:
+- sur un pipeline avec plusiers fichier sans valeur par défaut (epylepsie test)
+  - modale s'affiche :heavy_check_mark:
+  - message d'erreur :heavy_check_mark:
+  - bouton 'execute' désactivé :heavy_check_mark:
+  - url ok :heavy_check_mark:
+- fermeture modal
+  - modal fermée, bonne url, retour arriére ne renvoit pas sur la modale :heavy_check_mark:
+- Back
+  - modal sélection pipeline, bonne url :heavy_check_mark:
+- Forward
+  - vie dossier, url ok :heavy_check_mark:
+- réouverture modale et F5
+  - affichage modal, url ok :heavy_check_mark:
+- fermeture modal
+  - modal fermée, bonne url
+- Back
+  - modal sélection pipeline, bonne url :heavy_check_mark:
+- Back
+  - vue dossier, bonne url :heavy_check_mark:
+- Forward
+  - modal sélection pipeline, bonne url :heavy_check_mark:
+- Forward
+  - modal execution pipeline, bonne url :heavy_check_mark:
+
+## execution pipeline -- navigation vue folder
+
+### En tant qu'utilisateur avec config OK
+
+- idem précédent :heavy_check_mark:
+
+## execution pipeline -- navigation vue item
+
+### En tant qu'utilisateur avec config OK
+
+- idem précédent (sauf clic focément sur fichier ok) :heavy_check_mark:
+
+## execution pipeline -- cas d'erreur
+
+### En tant qu'utilisateur avec config OK
+- mal configurer l'exteral storage (en tant qu'admin)
+- clicker sur la fusée sur un item valide
+  - message d'erreur, pas de modal, bonne url :heavy_check_mark:
+- bien configurer l'exteral storage (en tant qu'admin)
+- faire F5 pour recharger la conf
+- supprimer la configuration de la clé girder sur vip
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- faire update dans config de clé vip, puis supprimer la clé girder dans l'onglet des clés girder
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- créer une clé girder ok dans l'onglet des clés girder
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- faire update dans config de clé vip, puis changer le nom de la clé girder dans l'onglet des clés girder
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- faire update dans config de clé vip, puis désactiver la clé girder dans l'onglet des clés girder
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- réactiver puis enlever la durée de la clé girder dans l'onglet des clés girder
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- mettre une durée de 2 jour sur la clé girder dans l'onglet des clés girder
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- mettre une durée de 1 jour sur la clé girder dans l'onglet des clés girder, puis mettre tous les droits sauf read
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- mettre tous les droits sauf write
+- clicker sur la fusée sur un item valide
+  - warning, pas de modal, bonne url :heavy_check_mark:
+- mettre juste les droits read et write
+- clicker sur la fusée sur un item valide
+  - modale s'ouvre bien :heavy_check_mark:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
