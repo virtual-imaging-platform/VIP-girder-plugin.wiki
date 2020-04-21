@@ -597,7 +597,7 @@ list of check emoji
   - les fichiers résultats sont bien là :heavy_check_mark:
 - faire refresh dans my execution
   - l' execution est mise à jour :heavy_check_mark:
-- vérifier les liens vers les résultats et la suppression des entrées dans 'My executions'
+- vérifier les liens vers les résultats et la suppression des entrées dans 'My executions' :heavy_check_mark:
 
 
 
