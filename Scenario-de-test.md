@@ -1,5 +1,6 @@
 Campagne de test du 20/04/2020
 
+list of check emoji
 ☐  ☑ 
 :white_check_mark: :white_medium_square: :ballot_box_with_check: :heavy_check_mark: :x: :negative_squared_cross_mark: 
 
@@ -582,11 +583,23 @@ Campagne de test du 20/04/2020
 - naviguer dans un autre item, ouvrir la modal sur un autre fichier 
   - pas d'erreur :heavy_check_mark:
 
-Lancement pipeline
-##############
+## Lancement pipeline + suivi
 
-My execution
-##############
+- ouvrir la page 'my execution' dans un onglet
+- ouvrir la modale de lancement d'execution
+- ne pas saisir de paramètre et faire executer
+  - tout les onglets sauf advanced en erreur :heavy_check_mark:
+- saisir les paramètres et refaire executer
+  - succes, modale se ferme :heavy_check_mark:
+- faire refresh dans my execution
+  - l' execution est bien ajouté :heavy_check_mark:
+- attendre la fin
+  - les fichiers résultats sont bien là :heavy_check_mark:
+- faire refresh dans my execution
+  - l' execution est mise à jour :heavy_check_mark:
+- vérifier les liens vers les résultats et la suppression des entrées dans 'My executions'
+
+
 
 
 
